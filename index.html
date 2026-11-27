@@ -1,6 +1,6 @@
 ---
 ---
-
+{%- assign data = site.data.content -%}
 <!doctype html>
 <html lang="{{ site.lang | default: 'de' }}">
   <head>
@@ -13,85 +13,96 @@
   </head>
   <body>
     <header class="site-header" id="start">
-      <div class="header-inner">
-        <a
-          class="logo"
-          href="#start"
-          aria-label="Zur Startseite von {{ site.name }}"
-          ><img
-            class="logo-icon"
-            src="{{ '/img/favicon.ico' | relative_url }}"
-            alt=""
-          />
-          <span
-            ><strong>{{ site.name }}</strong
-            ><small>{{ site.tagline }}</small></span
-          ></a
-        >
+      <div class="container header-inner">
+        <a class="logo" href="#start">
+          <img class="logo-icon" src="{{ '/img/favicon.ico' | relative_url }}" alt="" width="32" height="32" />
+          <span>
+            <strong>{{ site.name }}</strong>
+            <small>{{ site.tagline }}</small>
+          </span>
+        </a>
         <address>
-          {{ site.owner }}<br />{{ site.address }}<br />{{ site.postcode_city
-          }}<br />Tel.: <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a
-          ><br /><a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          {{ site.owner }}<br />
+          {{ site.address }}<br />
+          {{ site.postcode_city }}<br />
+          Tel.: <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a><br />
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         </address>
       </div>
     </header>
+
     <nav class="main-nav" aria-label="Hauptnavigation">
-      {% for service in site.data.content.services %}
-      <a class="{{ service.slug }}" href="#{{ service.slug }}"
-        >{{ service.menu }}</a
-      >
-      {% endfor %}
+      <div class="container nav-inner">
+        {%- for service in data.services %}
+        <a class="theme-{{ service.slug }}" href="#{{ service.slug }}">{{ service.menu }}</a>
+        {%- endfor %}
+      </div>
     </nav>
 
-    <div class="page-shell">
-      <main>
-        <section class="start-panel" aria-labelledby="person-heading">
-          <div class="person-intro">
-            <p class="intro">{{ site.tagline }}</p>
-            <h1 id="person-heading">{{ site.data.content.person.heading }}</h1>
-            {% for paragraph in site.data.content.person.paragraphs %}
-            <p>{{ paragraph }}</p>
-            {% endfor %}
-          </div>
-          <figure class="person-photo">
-            <img src="{{ '/img/holger_web.jpg' | relative_url }}" alt="Holger Klemm">
-          </figure>
-        </section>
-
-        <div class="service-sections">
-          <div class="diagonal-run" aria-hidden="true">
-            {% for service in site.data.content.services %}
-            <div class="diagonal-image diagonal-image-{{ forloop.index }}"></div>
-            {% endfor %}
-          </div>
-          {% for service in site.data.content.services %}
-          <section
-            class="content-panel section-{{ service.slug }}"
-            id="{{ service.slug }}"
-          >
-            <div class="panel-copy panel-primary">
-              <h1>{{ service.menu }}</h1>
-              <h2>{{ service.heading }}</h2>
-              <p>{{ service.paragraphs[0] }}</p>
-            </div>
-            <aside class="citation" aria-label="Zitat">
-              <p>„{{ service.quote }}“</p>
-            </aside>
-            <div class="panel-copy panel-secondary">
-              {% if service.paragraphs[1] %}<p>{{ service.paragraphs[1] }}</p>{% endif %}
-              {% if service.link %}<a
-                class="arrow-link"
-                href="#kontakt"
-                >{{ service.link }} →</a
-              >{% endif %}
-            </div>
-          </section>
-          {% endfor %}
+    <main>
+      <section class="container start-panel" aria-labelledby="person-heading">
+        <div class="person-intro">
+          <p class="intro">{{ site.tagline }}</p>
+          <h1 id="person-heading">{{ data.person.heading }}</h1>
+          {{ data.person.text | markdownify }}
         </div>
-      </main>
-    </div>
-    <footer>
-      <div><a href="#kontakt">Kontakt</a><a href="#start">Nach oben</a></div>
+        <figure class="person-photo">
+          <img src="{{ '/img/holger_web.jpg' | relative_url }}" alt="Porträt von Holger Klemm" width="300" height="300" />
+        </figure>
+      </section>
+
+      <div class="services">
+        {%- for service in data.services %}
+        <section class="service theme-{{ service.slug }}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-heading">
+          <div class="service-image" style="background-image: url('{{ service.image | relative_url }}')" aria-hidden="true"></div>
+          <div class="container service-inner">
+            <div class="panel-copy">
+              <h2 id="{{ service.slug }}-heading">{{ service.menu }}</h2>
+              <h3>{{ service.heading }}</h3>
+              {{ service.primary | markdownify }}
+            </div>
+            {%- if service.quote %}
+            <figure class="citation">
+              <blockquote><p>„{{ service.quote }}“</p></blockquote>
+              {%- if service.quote_author %}
+              <figcaption>– {{ service.quote_author }}</figcaption>
+              {%- endif %}
+            </figure>
+            {%- endif %}
+            {%- if service.secondary or service.email or service.link %}
+            <div class="panel-copy">
+              {{ service.secondary | markdownify }}
+              {%- if service.email %}
+              <p><a class="button" href="mailto:{{ service.email }}">{{ service.email }}</a></p>
+              {%- endif %}
+              {%- if service.link %}
+              <p><a class="arrow-link" href="#kontakt">{{ service.link }} →</a></p>
+              {%- endif %}
+            </div>
+            {%- endif %}
+          </div>
+        </section>
+        {%- endfor %}
+      </div>
+
+      <section class="container contact-panel" id="kontakt" aria-labelledby="kontakt-heading">
+        <h2 id="kontakt-heading">{{ data.contact.heading }}</h2>
+        <p>{{ data.contact.text }}</p>
+        <p class="contact-actions">
+          <a class="button" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <a class="button button-secondary" href="tel:{{ site.phone_link }}">Tel. {{ site.phone }}</a>
+        </p>
+        <address>
+          {{ site.owner }} · {{ site.address }} · {{ site.postcode_city }}
+        </address>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#kontakt">Kontakt</a>
+        <a href="#start">Nach oben</a>
+      </div>
     </footer>
   </body>
 </html>
