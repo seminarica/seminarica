@@ -22,10 +22,12 @@
           </span>
         </a>
         <address>
-          {{ site.owner }}<br />
-          {{ site.address }}<br />
-          {{ site.postcode_city }}<br />
-          Tel.: <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a><br />
+          <span class="address-postal">
+            {{ site.owner }}<br />
+            {{ site.address }}<br />
+            {{ site.postcode_city }}<br />
+          </span>
+          <span>Tel.: <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></span><br />
           <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         </address>
       </div>
@@ -93,7 +95,7 @@
           <a class="button button-secondary" href="tel:{{ site.phone_link }}">Tel. {{ site.phone }}</a>
         </p>
         <address>
-          {{ site.owner }} · {{ site.address }} · {{ site.postcode_city }}
+          <span>{{ site.owner }}</span> · <span>{{ site.address }}</span> · <span>{{ site.postcode_city }}</span>
         </address>
       </section>
     </main>

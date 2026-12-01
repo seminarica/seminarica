@@ -72,6 +72,8 @@ a {
 
 .button {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.5em 1em;
   border: 2px solid var(--orange);
   background: var(--orange);
@@ -281,7 +283,7 @@ a {
   width: 10em;
   aspect-ratio: 1;
   margin: 0;
-  padding: 1.25em;
+  padding: 1em;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -295,7 +297,7 @@ a {
 }
 .citation p {
   margin: 0;
-  font-size: 0.85em;
+  font-size: 0.8em;
   font-style: italic;
   line-height: 1.35;
 }
@@ -333,6 +335,9 @@ a {
   font-size: 0.9em;
   font-style: normal;
 }
+.contact-panel address span {
+  white-space: nowrap;
+}
 
 /* ---------- footer ---------- */
 
@@ -350,36 +355,148 @@ a {
   text-decoration: none;
 }
 
-/* ---------- smaller screens (to be refined) ---------- */
+/* ---------- tablets and small laptops: stacked service layout ---------- */
 
-@media (max-width: 60em) {
-  :root {
-    --strip-overlap: 3em;
-  }
-  .service-inner {
+/* Below 1024px the three-column panels get too narrow. Each section turns
+   into: picture banner (with the quote on top) -> text box -> text box. */
+@media (max-width: 63.9375em) {
+  .service {
+    padding-block: 0 2.5em;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25em;
+  }
+  .service-image {
+    position: relative;
+    grid-area: 1 / 1;
+    width: auto;
+    min-height: 13em;
+  }
+  /* let the panels and the quote become direct grid items of .service */
+  .service-inner {
+    display: contents;
+  }
+  .panel-copy {
+    width: var(--page-width);
+    margin-inline: auto;
   }
   .citation {
+    position: relative;
+    grid-area: 1 / 1;
     justify-self: center;
+    align-self: center;
+    width: auto;
+    max-width: min(26em, 100% - 3em);
+    aspect-ratio: auto;
+    margin-block: 1.5em;
+    padding: 1em 1.5em;
+    border-radius: 1.5em;
+    box-shadow: 0 0.2em 0.8em rgba(0, 0, 0, 0.15);
+  }
+  .citation p {
+    font-size: 1em;
+  }
+  .citation figcaption {
+    font-size: 0.85em;
   }
 }
 
+/* ---------- phones ---------- */
+
 @media (max-width: 40em) {
+  :root {
+    --page-width: calc(100% - 1.5em);
+    --nav-height: 2.5em;
+  }
+  html {
+    /* the navigation wraps into two rows */
+    scroll-padding-top: calc(var(--nav-height) * 2);
+  }
+
   .header-inner {
+    padding-block: 0.75em;
     flex-direction: column;
+    gap: 0.5em;
+  }
+  .logo-icon {
+    width: 2.75em;
+    height: 2.75em;
+  }
+  .logo strong {
+    font-size: 1.8em;
+  }
+  /* only phone and e-mail in the header; the full address is in the contact section */
+  .site-header .address-postal {
+    display: none;
   }
   .site-header address {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 1em;
     text-align: left;
+    font-size: 0.85em;
   }
+  .site-header address br {
+    display: none;
+  }
+
   .nav-inner {
+    width: 100%;
     grid-auto-flow: row;
     grid-template-columns: repeat(3, 1fr);
   }
+  .main-nav a {
+    font-size: 0.95em;
+  }
+
   .start-panel {
-    grid-template-columns: 1fr;
-    padding: 2em 1.5em;
+    margin-block: 0.75em;
+    padding: 1.75em 1.25em;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25em;
   }
   .person-photo {
+    order: -1;
     justify-self: center;
+  }
+  .person-photo img {
+    max-width: 12em;
+  }
+  .person-intro h1 {
+    font-size: 1.9em;
+  }
+  /* the tagline is already shown in the header right above */
+  .intro {
+    display: none;
+  }
+
+  .service-image {
+    min-height: 11em;
+  }
+  .panel-copy {
+    padding: 1.5em 1.25em;
+  }
+  .panel-copy h2 {
+    font-size: 1.5em;
+  }
+  .panel-copy p,
+  .panel-copy ul {
+    font-size: 1em;
+  }
+
+  .contact-panel {
+    margin-block: 0.75em;
+    padding: 2em 1.25em;
+  }
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-inner {
+    justify-content: center;
+  }
+  .site-footer a {
+    padding-block: 0.5em;
   }
 }
