@@ -5,6 +5,7 @@ Jekyll site for seminarica – Holger Klemm (Ausbildung · Beratung · Coaching)
 ## Structure
 
 - `index.html` – the single page template
+- `impressum.html` – the impressum as required by German law
 - `seminarica.css` – styles (processed by Jekyll so Liquid paths work)
 - `_data/content.yml` – all page texts; service texts are written in Markdown
 - `_config.yml` – site name, contact details
