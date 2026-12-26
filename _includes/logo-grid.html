@@ -1,0 +1,13 @@
+{%- comment -%}
+  Grid of organisation logos.
+  Parameters: logos (list from _data/logos.yml), class (optional extra class)
+{%- endcomment -%}
+<ul class="logo-grid{% if include.class %} {{ include.class }}{% endif %}">
+  {%- for logo in include.logos %}
+  <li>
+    {%- if logo.url %}<a href="{{ logo.url }}" target="_blank" rel="noopener">{% endif -%}
+    <img src="{{ '/img/logos/' | append: logo.file | relative_url }}" alt="{{ logo.name }}" title="{{ logo.name }}" loading="lazy" />
+    {%- if logo.url %}</a>{% endif -%}
+  </li>
+  {%- endfor %}
+</ul>

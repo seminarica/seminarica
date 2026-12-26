@@ -24,8 +24,6 @@
         <address>
           <span class="address-postal">
             {{ site.owner }}<br />
-            {{ site.address }}<br />
-            {{ site.postcode_city }}<br />
           </span>
           <span>Tel.: <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></span><br />
           <a href="mailto:{{ site.email }}">{{ site.email }}</a>
@@ -47,6 +45,11 @@
           <p class="intro">{{ site.tagline }}</p>
           <h1 id="person-heading">{{ data.person.heading }}</h1>
           {{ data.person.text | markdownify }}
+          {%- if site.data.logos.person %}
+          <div class="certificates">
+            {% include logo-grid.html logos=site.data.logos.person class="logo-grid-small" %}
+          </div>
+          {%- endif %}
         </div>
         <figure class="person-photo">
           <img src="{{ '/img/holger_web.jpg' | relative_url }}" alt="Porträt von Holger Klemm" width="300" height="300" />
@@ -55,13 +58,18 @@
 
       <div class="services">
         {%- for service in data.services %}
-        <section class="service theme-{{ service.slug }}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-heading">
+        {%- assign secondary = service.secondary | strip %}
+        {%- assign logos = site.data.logos[service.slug] %}
+        <section class="service theme-{{ service.slug }}{% if logos %} service-wide{% endif %}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-heading">
           <div class="service-image" style="background-image: url('{{ service.image | relative_url }}')" aria-hidden="true"></div>
           <div class="container service-inner">
             <div class="panel-copy">
               <h2 id="{{ service.slug }}-heading">{{ service.menu }}</h2>
               <h3>{{ service.heading }}</h3>
               {{ service.primary | markdownify }}
+              {%- if logos %}
+              {% include logo-grid.html logos=logos %}
+              {%- endif %}
             </div>
             {%- if service.quote %}
             <figure class="citation">
@@ -71,9 +79,9 @@
               {%- endif %}
             </figure>
             {%- endif %}
-            {%- if service.secondary or service.email or service.link %}
+            {%- if secondary != "" or service.email or service.link %}
             <div class="panel-copy">
-              {{ service.secondary | markdownify }}
+              {{ secondary | markdownify }}
               {%- if service.email %}
               <p><a class="button" href="mailto:{{ service.email }}">{{ service.email }}</a></p>
               {%- endif %}
@@ -102,6 +110,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
+        <a href="impressum.html">Impressum</a>
         <a href="#kontakt">Kontakt</a>
         <a href="#start">Nach oben</a>
       </div>

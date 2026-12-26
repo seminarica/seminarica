@@ -1,0 +1,48 @@
+# Logos shown on the page.
+#
+# Top-level keys say where a list appears:
+#   referenzen  – logo grid in the "Referenzen" section (key = service slug)
+#   person      – small row under the intro text (certifications)
+#
+# Per logo:
+#   name  organisation name, used as alt text / tooltip
+#   file  image in /img/logos/ (trimmed, white background, max 360x180 px)
+#   url   optional link to the organisation's website
+
+referenzen:
+  - name: Senatsverwaltung für Bildung, Jugend und Familie Berlin
+    file: senbjf-berlin.png
+  - name: IHK Berlin
+    file: ihk-berlin.png
+  - name: Berliner Hochschule für Technik
+    file: bht.png
+  - name: Der Paritätische – Paritätische Akademie Berlin
+    file: paritaetische-akademie.png
+  - name: Internationaler Bund
+    file: internationaler-bund.png
+  - name: Berliner Stadtmission
+    file: berliner-stadtmission.png
+  - name: Hoffnungstaler Stiftung Lobetal
+    file: lobetal.png
+  - name: Evangelische Hochschule Dresden
+    file: ehs-dresden.png
+  - name: bfw – Unternehmen für Bildung
+    file: bfw.png
+  - name: Arbeit, Bildung und Forschung e.V.
+    file: abf.png
+  - name: hiba – Heidelberger Institut Beruf und Arbeit
+    file: hiba.png
+  - name: Kindeswohl-Berlin
+    file: kindeswohl-berlin.png
+  - name: Supervisionszentrum Berlin
+    file: supervisionszentrum-berlin.png
+  - name: Pflegewohnzentrum Kaulsdorf-Nord gGmbH
+    file: pflegewohnzentrum-kaulsdorf.png
+  - name: BIF
+    file: bif.png
+
+person:
+  - name: DGSv – Deutsche Gesellschaft für Supervision und Coaching
+    file: dgsv.png
+  - name: Systemische Gesellschaft
+    file: systemische-gesellschaft.png

@@ -22,6 +22,8 @@
   --page-width: min(70em, 100% - 2em);
   --strip-overlap: 8em; /* how far the coloured image strip reaches into the page */
   --nav-height: 2.75em;
+  --strip-gap: 1.5rem; /* space between the picture strip and the first panel */
+  --panel-pad-x: 1.75rem; /* horizontal padding inside the text panels */
 }
 
 /* Colour themes per service. --accent is the fill colour, --accent-text is
@@ -234,23 +236,30 @@ a {
 }
 .service-inner {
   position: relative;
-  padding-left: calc(var(--strip-overlap) + 1.5em);
+  padding-left: calc(var(--strip-overlap) + var(--strip-gap));
   display: grid;
   grid-template-columns: minmax(0, 1fr) 10em minmax(0, 1fr);
   gap: 1.5em;
   align-items: stretch;
 }
 .panel-copy {
-  padding: 2em 1.75em;
+  padding: 2em var(--panel-pad-x);
   hyphens: auto;
   overflow-wrap: break-word;
   background: var(--panel);
 }
+/* Section title: a solid colour block that spans the panel and reaches left
+   across the gap until it meets the coloured picture strip. The left padding
+   equals the extension, so the title text stays aligned with the body text. */
 .panel-copy h2 {
-  margin: 0 0 0.3em;
-  color: var(--accent-text, var(--accent));
+  --reach: calc(var(--panel-pad-x) + var(--strip-gap));
+  margin: 0 calc(-1 * var(--panel-pad-x)) 0.6em calc(-1 * var(--reach));
+  padding: 0.3em var(--panel-pad-x) 0.3em var(--reach);
+  background: var(--accent);
+  color: var(--on-accent, #fff);
   font-size: 1.7em;
   font-weight: normal;
+  hyphens: manual;
 }
 .panel-copy h3 {
   margin: 0 0 1em;
@@ -355,6 +364,74 @@ a {
   text-decoration: none;
 }
 
+/* ---------- logos (references, certifications) ---------- */
+
+.logo-grid {
+  margin: 1.25em 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
+  gap: 0.75em;
+}
+.panel-copy .logo-grid {
+  padding: 0;
+  font-size: 1em;
+}
+.logo-grid li {
+  height: 5.5em;
+  margin: 0;
+  padding: 0.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e4e4e4;
+  background: #fff;
+}
+.logo-grid li + li {
+  margin-top: 0;
+}
+.logo-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.logo-grid img {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.logo-grid-small {
+  margin-top: 0.5em;
+  grid-template-columns: repeat(auto-fill, 9em);
+}
+.logo-grid-small li {
+  height: 4em;
+  padding: 0.4em;
+}
+.certificates {
+  margin-top: 1.5em;
+}
+.certificates-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A section with a logo grid uses one wide text box next to the quote. */
+.service-wide .service-inner {
+  grid-template-columns: minmax(0, 1fr) 10em;
+}
+.service-wide .citation ~ .panel-copy {
+  grid-column: 1 / -1;
+}
 /* ---------- tablets and small laptops: stacked service layout ---------- */
 
 /* Below 1024px the three-column panels get too narrow. Each section turns
@@ -379,6 +456,8 @@ a {
   .panel-copy {
     width: var(--page-width);
     margin-inline: auto;
+    /* no picture strip beside the panels here: the title block spans the panel only */
+    --strip-gap: 0rem;
   }
   .citation {
     position: relative;
@@ -460,7 +539,7 @@ a {
     justify-self: center;
   }
   .person-photo img {
-    max-width: 12em;
+    max-width: 14em;
   }
   .person-intro h1 {
     font-size: 1.9em;
@@ -474,7 +553,8 @@ a {
     min-height: 11em;
   }
   .panel-copy {
-    padding: 1.5em 1.25em;
+    --panel-pad-x: 1.25rem;
+    padding-block: 1.5em;
   }
   .panel-copy h2 {
     font-size: 1.5em;
