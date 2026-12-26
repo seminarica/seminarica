@@ -1,0 +1,121 @@
+---
+---
+{%- assign data = site.data.content -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'de' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Impressum – {{ site.name }}" />
+    <title>Impressum – {{ site.name }}</title>
+    <link rel="icon" href="{{ '/img/favicon.ico' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/seminarica.css' | relative_url }}" />
+  </head>
+  <body>
+    <header class="site-header" id="start">
+      <div class="container header-inner">
+        <a class="logo" href="{{ '/' | relative_url }}">
+          <img class="logo-icon" src="{{ '/img/favicon.ico' | relative_url }}" alt="" width="32" height="32" />
+          <span>
+            <strong>{{ site.name }}</strong>
+            <small>{{ site.tagline }}</small>
+          </span>
+        </a>
+        <address>
+          <span class="address-postal">
+            {{ site.owner }}<br />
+          </span>
+          <span>Tel.: {{ site.phone }}</span><br />
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </address>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <div class="container nav-inner">
+        {%- for service in data.services %}
+        <a class="theme-{{ service.slug }}" href="{{ '/' | relative_url }}#{{ service.slug }}">{{ service.menu }}</a>
+        {%- endfor %}
+      </div>
+    </nav>
+
+    <main>
+      <article class="container legal-panel" aria-labelledby="impressum-heading">
+        <p class="back-link"><a href="{{ '/' | relative_url }}">← Zurück zur Startseite</a></p>
+        <h1 id="impressum-heading">Impressum</h1>
+
+        <div class="legal-meta">
+          <section>
+            <h2>Kontakt</h2>
+            <address>
+              {{ site.owner }}<br />
+              {{ site.address }}<br />
+              {{ site.postcode_city }}<br />
+              Tel.: {{ site.phone }}<br />
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            </address>
+          </section>
+
+          <section>
+            <h2>Angaben gemäß § 5 TMG</h2>
+            <p>Adresse wie oben</p>
+          </section>
+
+          <section>
+            <h2>Umsatzsteuer-ID</h2>
+            <p>Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz:</p>
+            <p>DE 65 890 271 327</p>
+          </section>
+
+          <section>
+            <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+            <p>Adresse wie oben</p>
+          </section>
+
+          <section>
+            <h2>Quellenangaben für die verwendeten Bilder und Grafiken</h2>
+            <ul>
+              <li><a href="http://www.setzpfandt.com/" target="_blank" rel="noopener">Michael Setzpfandt</a> (Fotos bei Person und Kontakt)</li>
+              <li><a href="http://raffaeljesche.de/" target="_blank" rel="noopener">Raffael Jesche</a> (Foto Kaffeefleck)</li>
+              <li>sowie eigene</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Websiterealisierung</h2>
+            <p><a href="http://raffaeljesche.de/" target="_blank" rel="noopener">Raffael Jesche</a></p>
+            <p>Artus Klemm</p>
+          </section>
+        </div>
+
+        <section class="legal-disclaimer">
+          <h2>Haftungsausschluss</h2>
+
+          <h3>Haftung für Inhalte</h3>
+          <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+
+          <h3>Haftung für Links</h3>
+          <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+
+          <h3>Urheberrecht</h3>
+          <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+
+          <h3>Datenschutz</h3>
+          <p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
+          <p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+          <p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit ausdrücklich widersprochen. Die Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-Mails, vor.</p>
+
+          <p class="legal-source">Quellen: <a href="http://www.e-recht24.de/muster-disclaimer.htm" target="_blank" rel="noopener">eRecht24 Disclaimer</a></p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="{{ '/' | relative_url }}">Startseite</a>
+        <a href="{{ '/' | relative_url }}#kontakt">Kontakt</a>
+        <a href="#start">Nach oben</a>
+      </div>
+    </footer>
+  </body>
+</html>

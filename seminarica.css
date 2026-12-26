@@ -178,7 +178,7 @@ a {
   margin-block: 1.5em;
   padding: 3em;
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 3em;
   align-items: center;
   background: rgba(255, 255, 255, 0.9);
@@ -202,13 +202,13 @@ a {
   margin: 0 0 1em;
 }
 .person-photo {
+  width: min(100%, 22.5em); /* ~360px on desktop; slightly above native 300px */
   margin: 0;
   justify-self: end;
 }
 .person-photo img {
   display: block;
   width: 100%;
-  max-width: 300px; /* native size of holger_web.jpg */
   height: auto;
   box-shadow: 0.25em 0.3em 0 rgba(0, 0, 0, 0.12);
 }
@@ -432,6 +432,86 @@ a {
 .service-wide .citation ~ .panel-copy {
   grid-column: 1 / -1;
 }
+/* ---------- legal page (impressum) ---------- */
+
+.legal-panel {
+  margin-block: 1.5em;
+  padding: 3em;
+  background: var(--panel);
+}
+.back-link {
+  margin: 0 0 1em;
+  font-size: 0.9em;
+}
+.back-link a {
+  font-weight: bold;
+  text-decoration: none;
+}
+.back-link a:hover,
+.back-link a:focus-visible {
+  text-decoration: underline;
+}
+.legal-panel h1 {
+  margin: 0 0 0.75em;
+  color: var(--orange);
+  font-size: 2.25em;
+  font-weight: normal;
+}
+.legal-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr));
+  gap: 1.5em 2.5em;
+  margin-bottom: 2.25em;
+}
+.legal-meta h2 {
+  margin: 0 0 0.45em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #ddd;
+  color: var(--orange);
+  font-size: 1.05em;
+}
+.legal-meta p,
+.legal-meta address,
+.legal-meta ul {
+  margin: 0;
+  font-size: 0.95em;
+  font-style: normal;
+}
+.legal-meta p + p {
+  margin-top: 0.35em;
+}
+.legal-meta ul {
+  padding-left: 1.25em;
+}
+.legal-meta li + li {
+  margin-top: 0.2em;
+}
+.legal-disclaimer {
+  max-width: 50em;
+}
+.legal-disclaimer h2 {
+  margin: 0 0 1em;
+  padding: 0.25em 0 0.25em 0.6em;
+  border-bottom: 0.2em solid var(--orange);
+  background: #eee;
+  color: var(--orange);
+  font-size: 1.2em;
+}
+.legal-disclaimer h3 {
+  margin: 1.4em 0 0.4em;
+  color: var(--text);
+  font-size: 1.05em;
+}
+.legal-disclaimer p {
+  margin: 0 0 0.9em;
+  font-size: 0.95em;
+}
+.legal-source {
+  margin-top: 1.5em;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
 /* ---------- tablets and small laptops: stacked service layout ---------- */
 
 /* Below 1024px the three-column panels get too narrow. Each section turns
@@ -537,9 +617,7 @@ a {
   .person-photo {
     order: -1;
     justify-self: center;
-  }
-  .person-photo img {
-    max-width: 14em;
+    width: min(100%, 14.5em);
   }
   .person-intro h1 {
     font-size: 1.9em;
@@ -571,6 +649,14 @@ a {
   .contact-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .legal-panel {
+    margin-block: 0.75em;
+    padding: 1.75em 1.25em;
+  }
+  .legal-panel h1 {
+    font-size: 1.9em;
   }
 
   .footer-inner {
