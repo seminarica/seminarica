@@ -26,7 +26,7 @@ services:
 
       Das Aufeinandertreffen von Institution, Team und Professionalität ist komplex. In supervisorischer Beratung verständigen sich Teams. Über Auftrag, Anforderungen und gute Praxis. Über besseres Gelingen von Arbeit und Gesundheit. Systemisch strukturierte Kommunikation verbindet Information und Emotion. Das schafft Sicherheit. Wir nennen es Reflexion.
 
-      Nie war sie nötiger: Reflexionsfähigkeit. So schreibt es der Dach- und Fachverband Deutsche Gesellschaft für Supervision.
+      Nie war sie nötiger: Reflexionsfähigkeit. So schreibt es der Dach- und Fachverband Deutsche Gesellschaft für Supervision.  
     secondary: |
       Feldkompetenzen:
 
@@ -40,10 +40,9 @@ services:
       - Rechtliche Betreuung
       - Arbeitszufriedenheit und Gesundheit (BGM)
 
-      Kenntnisse der jeweiligen Branche können hilfreich sein. Über grundlegende Themen scheint Einvernehmen zu herrschen. Und dennoch: Manchmal ist es besonders hilfreich für neugierige Fragen und treffende Aussagen, völlig unbeleckt zu sein. Ein Höfling hätte nie gewagt zu sagen: „Der Kaiser hat ja gar nichts an!“
+      Kenntnisse der jeweiligen Branche können hilfreich sein. Über grundlegende Themen schein Einvernehmen zu herrschen. Und dennoch: Manchmal ist es besonders hilfreich für neugierige Fragen und treffende Aussagen, völlig unbeleckt zu sein. Ein Höfling hätte nie gewagt zu sagen: „Der Kaiser hat ja gar nichts an!“
 
       Schreiben Sie mich einfach an. Das Kennenlernen ist unverbindlich und gratis.
-    email: holger-klemm@seminarica.de
     quote: Krise ist ein produktiver Zustand. Man muss ihm nur den Beigeschmack der Katastrophe nehmen.
     quote_author: Max Frisch
 
@@ -54,7 +53,7 @@ services:
     primary: |
       Sie investieren in den Nachwuchs. Und Sie wünschen sich die besten. Aber es wird eng, die richtigen Auszubildenden zu finden. Ich unterstütze Sie bei der Auswahl mit einem auf Ihr Unternehmen zugeschnittenen Assessment. Für Ausbilder biete ich Infos und Training zum Umgang mit den aktuellen Herausforderungen.
 
-      Seit 2000 arbeite ich mit Ausbildern. Viele von ihnen arbeiten bei beruflichen Bildungsträgern. In überbetrieblichen Ausbildungen, ausbildungsbegleitenden Hilfen und Berufsvorbereitung haben sie sich eingestellt auf besonders schwierige Auszubildende. Und sie leisten Großes. Das Know-how und die Praxiserfahrungen, junge Menschen zu motivieren, gebe ich in Ausbilderseminaren weiter. So auch bei der IHK Berlin.
+      Seit 2000 arbeite ich mit Ausbildern. Viele von ihnen arbeiten bei beruflichen Bildungsträgern. In überbetrieblichen Ausbildungen, ausbildungsbegleitenden Hilfen und Berufsvorbereitung haben sie sich eingestellt auf besonders schwierige Auszubildende. Und sie leisten Großes. Das Know-how und die Praxiserfahrungen, junge Menschen zu motivieren, gebe ich in Ausbilderseminaren weiter. So auch bei der IHK Berlin und der Berliner Hochschule für Technik.
     secondary: |
       **Mein Angebot**
 
@@ -63,9 +62,9 @@ services:
       - bei der Auswahl künftiger Azubis,
       - bei Fragen zu Motivation und Ausbildungsabbruch-Prävention,
       - bei fachlicher Weiterbildung der Ausbilder, Bildungsbegleiter, Jobcoaches.
-
-      AEVO-Prüfer im Prüfungsausschuss der IHK Berlin von 2013 bis 2020.
-    quote: Lernen braucht Raum für eigene Erfahrungen.
+      - AEVO-Prüfer im Prüfungsausschuss der IHK Berlin von 2013 bis 2020.
+    quote: Die Grundlage eines jeden Staates ist die Ausbildung seiner Jugend.
+    quote_author: Diogenes von Sinope († 323 v.u.Z)
 
   - slug: beratung
     menu: Beratung
@@ -76,12 +75,14 @@ services:
 
       Langfristige Prozessbegleitung klärt und unterstützt. Der Einzelne entdeckt ein breiteres Handlungsspektrum. Kollegien verständigen sich auf bessere Zusammenarbeit. Schulleitungen setzen neue Akzente in ihrer Arbeit.
 
-      Darüber hinaus berate ich seit mehr als 20 Jahren Heranwachsende bei der Ausbildungs- und Berufswegeplanung, Familien sowie Menschen aller Couleur in privaten und beruflichen Veränderungen.
+      Darüber hinaus berate ich seit mehr als 20 Jahren Heranwachsende bei der Ausbildungs- und Berufswegeplanung, Familien sowie Menschen aller Couleur in privaten und beruflichen Veränderungsprozessen.
     secondary: |
       **Mein Angebot**
 
       Sprechen Sie mich an, wenn Sie eine bessere Work-Life-Balance für sich suchen.
-    quote: Der Blick von außen kann den nächsten Schritt sichtbar machen.
+      Auch bei Bedarf an Konfliktberatung und Mediation.
+    quote: Das Wort, das dir hilft, kannst du dir nicht selber sagen.
+    quote_author: Volksweisheit aus Äthiopien
 
   - slug: coaching
     menu: Coaching
@@ -90,7 +91,7 @@ services:
     primary: |
       In jedem Menschen sind bereits alle nötigen Fähigkeiten angelegt – man muss sie nur freilegen und entwickeln.
 
-      Als systemischer Coach setze ich auf die Selbstverantwortung. Sie entscheiden über die Themen und das Tempo. Sie sollen Ihre eigenen Lösungen finden, die wirklich zu Ihnen passen und tragfähig sind.
+      Als systemischer Coach setze ich auf die Selbstverantwortung. Sie entscheiden die Themen und das Tempo. Sie sollen Ihre eigenen Lösungen finden, die wirklich zu Ihnen passen und tragfähig sind.
     secondary: |
       **Mein Angebot**
 
@@ -101,8 +102,8 @@ services:
       - als Team in beruflichen Änderungsprozessen,
       - bei Fragen der Mitarbeiterzufriedenheit und Arbeitnehmerorientierung,
       - bevor Ihr Arzt sagt: „Ach wären Sie mal früher gekommen!“
-    email: coaching@seminarica.de
-    quote: Gute Fragen führen zu eigenen Antworten.
+    quote: In jedem rohen Marmorblock ist ein Kunstwerk vorgeformt, es muss nur noch von überflüssigem Stein befreit werden.
+    quote_author: Michelangelo
 
   - slug: seminare
     menu: Seminare
@@ -114,7 +115,7 @@ services:
       - Organisationsentwicklung
       - Nachwuchs-Führungskräftetraining
       - Arbeitszufriedenheit und Gesundheit
-      - Teamentwicklung. IN und OUT door
+      - Teamentwicklung. In- und Outdoor
       - Humor als Resilienzmotor
       - Lustvoller Umgang mit belastenden Situationen
       - Hurra, wir träumen noch! – Schlafgesundheit
@@ -133,28 +134,30 @@ services:
       - Zertifikate für alle Teilnehmer
       - Auswertung der Teilnehmerzufriedenheit
       - Nachgespräch
-    link: Seminar anfragen
-    quote: Wissen wird lebendig, wenn man es ausprobiert.
+    quote: Erzähle es mir und ich vergesse. Zeige es mir und ich erinnere mich. Lasse es mich tun und ich verstehe es.
+    quote_author: Konfuzius
 
   - slug: referenzen
     menu: Referenzen
     heading: Zusammenarbeit, die Vertrauen schafft
     image: /img/bg6_1.jpg
-    # TODO: list of clients/partners is still missing after "bei:"
+    
     primary: |
       Seminare, Graduierungskurse, Workshops, Praxisbegleitung, Coaching und Projektberatung bei:
-    # TODO: placeholder – replace with real references/testimonials
+    
     secondary: |
-      Referenzen und Zitate lassen sich einfach in diesem Abschnitt ergänzen.
-    quote: Zusammenarbeit beginnt mit Vertrauen.
+      
+    quote: Heimat ist nicht, wo du lebst, sondern wo du verstanden wirst.
+    quote_author: Christian Morgenstern
 
 person:
   heading: Holger Klemm
   # TODO: second paragraph is a placeholder (Werdegang, Qualifikationen, Schwerpunkte)
   text: |
-    Ich begleite Menschen und Organisationen in Entwicklungs- und Veränderungsprozessen. Wichtig sind mir eine klare Haltung, ein wertschätzender Blick und Lösungen, die im Alltag wirklich funktionieren.
-
-    Hier ist Platz für Werdegang, Qualifikationen und Schwerpunkte.
+    - geprüfter Berufspädagoge (IHK)
+    - systemischer Coach (SG) und Wirtschaftsmediator
+    - Verhaltens- und Kommunikationstrainer, Schwerpunkt Betrieb und Weiterbildung
+    - staatlich anerkannter Diplom-Sozialarbeiter/Sozialpädagoge
 
 contact:
   heading: Kontakt

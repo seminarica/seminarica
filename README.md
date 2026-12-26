@@ -17,12 +17,3 @@ jekyll serve
 
 Then open http://localhost:4000. The generated `_site/` folder is not tracked in git.
 
-## TODO
-
-- colorful headers
-- coffe thingys less
-- image bigger, remove right, top more seeable
-- textid korda
-- Referenzen: add list of clients after "bei:"
-- Intro: replace placeholder "Hier ist Platz für Werdegang …"
-- Logo: replace the favicon used as logo with a sharper PNG/SVG
