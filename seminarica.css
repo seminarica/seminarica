@@ -438,7 +438,7 @@ a {
 .service-wide .citation ~ .panel-copy {
   grid-column: 1 / -1;
 }
-/* ---------- legal page (impressum) ---------- */
+/* ---------- legal pages (impressum, datenschutz) ---------- */
 
 .legal-panel {
   margin-block: 1.5em;
@@ -469,6 +469,9 @@ a {
   gap: 1.5em 2.5em;
   margin-bottom: 2.25em;
 }
+.legal-meta:last-child {
+  margin-bottom: 0;
+}
 .legal-meta h2 {
   margin: 0 0 0.45em;
   padding-bottom: 0.25em;
@@ -495,13 +498,32 @@ a {
 .legal-disclaimer {
   max-width: 50em;
 }
+.legal-disclaimer section + section {
+  margin-top: 2em;
+}
+.legal-disclaimer ul,
+.legal-disclaimer address {
+  margin: 0 0 0.9em;
+  font-size: 0.95em;
+  font-style: normal;
+}
+.legal-disclaimer ul {
+  padding-left: 1.25em;
+}
+.legal-disclaimer li + li {
+  margin-top: 0.3em;
+}
 .legal-disclaimer h2 {
   margin: 0 0 1em;
-  padding: 0.25em 0 0.25em 0.6em;
+  padding: 0.25em 0.6em;
   border-bottom: 0.2em solid var(--orange);
   background: #eee;
   color: var(--orange);
   font-size: 1.2em;
+  overflow-wrap: break-word;
+}
+.legal-disclaimer a {
+  overflow-wrap: anywhere;
 }
 .legal-disclaimer h3 {
   margin: 1.4em 0 0.4em;
@@ -663,6 +685,9 @@ a {
   }
   .legal-panel h1 {
     font-size: 1.9em;
+  }
+  .legal-disclaimer h2 {
+    font-size: 1.1em;
   }
 
   .footer-inner {

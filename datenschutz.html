@@ -1,0 +1,148 @@
+---
+---
+{%- assign data = site.data.content -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'de' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Datenschutzerklärung – {{ site.name }}" />
+    <title>Datenschutzerklärung – {{ site.name }}</title>
+    <link rel="icon" href="{{ '/img/favicon.png' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/seminarica.css' | relative_url }}" />
+  </head>
+  <body>
+    <header class="site-header" id="start">
+      <div class="container header-inner">
+        <a class="logo" href="{{ '/' | relative_url }}">
+          <img class="logo-icon" src="{{ '/img/favicon.png' | relative_url }}" alt="" width="32" height="32" />
+          <span>
+            <strong>{{ site.name }}</strong>
+            <small>{{ site.tagline }}</small>
+          </span>
+        </a>
+        <address>
+          <span class="address-postal">
+            {{ site.owner }}<br />
+          </span>
+          <span>Tel.: {{ site.phone }}</span><br />
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </address>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <div class="container nav-inner">
+        {%- for service in data.services %}
+        <a class="theme-{{ service.slug }}" href="{{ '/' | relative_url }}#{{ service.slug }}">{{ service.menu }}</a>
+        {%- endfor %}
+      </div>
+    </nav>
+
+    <main>
+      <article class="container legal-panel" aria-labelledby="datenschutz-heading">
+        <p class="back-link"><a href="{{ '/' | relative_url }}">← Zurück zur Startseite</a></p>
+        <h1 id="datenschutz-heading">Datenschutzerklärung</h1>
+
+        <div class="legal-disclaimer">
+          <section>
+            <h2>1. Datenschutz auf einen Blick</h2>
+            <p>Diese Website ist ein rein statisches Informationsangebot. Sie setzt keine Cookies, bindet keine externen Schriftarten, Analyse- oder Werbedienste ein und bietet kein Kontaktformular an. Personenbezogene Daten werden lediglich technisch zur Auslieferung der Seiten sowie dann verarbeitet, wenn Sie von sich aus per E-Mail oder Telefon Kontakt aufnehmen.</p>
+          </section>
+
+          <section>
+            <h2>2. Verantwortliche Stelle</h2>
+            <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (Art. 4 Nr. 7 DSGVO) ist:</p>
+            <address>
+              {{ site.owner }}<br />
+              {{ site.address }}<br />
+              {{ site.postcode_city }}<br />
+              Tel.: {{ site.phone }}<br />
+              E-Mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            </address>
+          </section>
+
+          <section>
+            <h2>3. Hosting und Server-Logfiles</h2>
+            <p>Diese Website wird bei folgendem Hosting-Anbieter betrieben:</p>
+            <address>
+              netclusive GmbH<br />
+              Robert-Bosch-Str. 10, Haus I<br />
+              56410 Montabaur<br />
+              Deutschland<br />
+              Datenschutzhinweise des Anbieters: <a href="https://www.netclusive.de/datenschutz" target="_blank" rel="noopener">https://www.netclusive.de/datenschutz</a>
+            </address>
+            <p>Beim Aufruf der Website erfasst der Webserver automatisch sogenannte Server-Logfiles, die Ihr Browser übermittelt. Dazu gehören insbesondere:</p>
+            <ul>
+              <li>IP-Adresse des anfragenden Geräts</li>
+              <li>Datum und Uhrzeit des Zugriffs</li>
+              <li>aufgerufene Seite bzw. Datei</li>
+              <li>übertragene Datenmenge und HTTP-Statuscode</li>
+              <li>Browsertyp und -version</li>
+              <li>verwendetes Betriebssystem</li>
+              <li>Referrer-URL (zuvor besuchte Seite)</li>
+            </ul>
+            <p>Die Verarbeitung dieser Daten ist technisch erforderlich, um die Website stabil und sicher auszuliefern sowie Fehler und Missbrauch bzw. Angriffe zu erkennen und abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Zusammenführung dieser Daten mit anderen Datenquellen findet nicht statt; die Logfiles werden automatisch gelöscht, sobald der jeweilige Zweck entfällt.</p>
+            <p>Mit dem Hosting-Anbieter besteht ein Vertrag über Auftragsverarbeitung (AVV) gemäß Art. 28 DSGVO, der sicherstellt, dass die Daten ausschließlich nach unserer Weisung und im Einklang mit der DSGVO verarbeitet werden.</p>
+          </section>
+
+          <section>
+            <h2>4. SSL- bzw. TLS-Verschlüsselung</h2>
+            <p>Diese Website nutzt eine SSL- bzw. TLS-Verschlüsselung (HTTPS), erkennbar an „https://“ in der Adresszeile sowie dem Schloss-Symbol Ihres Browsers. Dadurch werden Daten, die Sie beim Aufruf der Seite oder bei der Übermittlung an den Server senden, auf dem Transportweg vor dem Mitlesen durch Dritte geschützt.</p>
+          </section>
+
+          <section>
+            <h2>5. Keine Cookies, kein Tracking</h2>
+            <p>Auf dieser Website werden keine Cookies gesetzt. Es kommen weder Analyse- oder Tracking-Tools noch Werbenetzwerke, Social-Media-Plugins oder externe Schriftarten bzw. CDN-Dienste zum Einsatz.</p>
+          </section>
+
+          <section>
+            <h2>6. Kontaktaufnahme per E-Mail oder Telefon</h2>
+            <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, werden Ihre Angaben inklusive der von Ihnen übermittelten Kontaktdaten ausschließlich zur Bearbeitung Ihrer Anfrage und für eventuelle Anschlussfragen verarbeitet.</p>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage auf den Abschluss oder die Durchführung eines Vertrags abzielt, andernfalls unser berechtigtes Interesse an der effektiven Bearbeitung an uns gerichteter Anfragen gemäß Art. 6 Abs. 1 lit. f DSGVO.</p>
+            <p>Eine Weitergabe Ihrer Daten an Dritte erfolgt nicht ohne Ihre Einwilligung, sofern keine gesetzliche Verpflichtung besteht. Ihre Daten werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten (z. B. nach HGB oder AO) entgegenstehen.</p>
+          </section>
+
+          <section>
+            <h2>7. Externe Links</h2>
+            <p>Unsere Website enthält Links zu externen Websites Dritter (z. B. im Impressum). Wenn Sie einem solchen Link folgen, verlassen Sie unser Angebot; für die Datenverarbeitung auf den verlinkten Seiten sind ausschließlich deren jeweilige Betreiber verantwortlich.</p>
+          </section>
+
+          <section>
+            <h2>8. Ihre Rechte als betroffene Person</h2>
+            <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
+            <ul>
+              <li><strong>Auskunft</strong> über die verarbeiteten Daten (Art. 15 DSGVO)</li>
+              <li><strong>Berichtigung</strong> unrichtiger oder unvollständiger Daten (Art. 16 DSGVO)</li>
+              <li><strong>Löschung</strong> Ihrer Daten, sofern keine Aufbewahrungspflichten entgegenstehen (Art. 17 DSGVO)</li>
+              <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+              <li><strong>Datenübertragbarkeit</strong> in einem strukturierten, gängigen und maschinenlesbaren Format (Art. 20 DSGVO)</li>
+              <li><strong>Widerruf</strong> einer etwaig erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+            </ul>
+            <h3>Widerspruchsrecht (Art. 21 DSGVO)</h3>
+            <p>Soweit wir Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen die Verarbeitung einzulegen.</p>
+            <h3>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO)</h3>
+            <p>Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Die für Berlin zuständige Aufsichtsbehörde ist:</p>
+            <address>
+              Berliner Beauftragte für Datenschutz und Informationsfreiheit<br />
+              Alt-Moabit 59–61<br />
+              10555 Berlin<br />
+              Website: <a href="https://www.datenschutz-berlin.de/" target="_blank" rel="noopener">https://www.datenschutz-berlin.de/</a>
+            </address>
+          </section>
+
+          <p class="legal-source">Stand: Dezember 2026</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="{{ '/' | relative_url }}">Startseite</a>
+        <a href="{{ '/impressum.html' | relative_url }}">Impressum</a>
+        <a href="{{ '/' | relative_url }}#kontakt">Kontakt</a>
+        <a href="#start">Nach oben</a>
+      </div>
+    </footer>
+  </body>
+</html>
