@@ -60,7 +60,7 @@
         {%- for service in data.services %}
         {%- assign secondary = service.secondary | strip %}
         {%- assign logos = site.data.logos[service.slug] %}
-        <section class="service theme-{{ service.slug }}{% if logos %} service-wide{% endif %}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-heading">
+        <section class="service theme-{{ service.slug }}{% if logos %} service-wide{% endif %}{% unless service.quote %} service-no-quote{% endunless %}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-heading">
           <div class="service-image" style="background-image: url('{{ service.image | relative_url }}')" aria-hidden="true"></div>
           <div class="container service-inner">
             <div class="panel-copy">
@@ -111,7 +111,6 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <a href="impressum.html">Impressum</a>
-        <a href="#kontakt">Kontakt</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="#start">Nach oben</a>
       </div>
