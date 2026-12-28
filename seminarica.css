@@ -24,6 +24,7 @@
   --nav-height: 2.75em;
   --strip-gap: 1.5rem; /* space between the picture strip and the first panel */
   --panel-pad-x: 1.75rem; /* horizontal padding inside the text panels */
+  --bubble-size: 11.5rem; /* diameter of the round quote bubbles */
 }
 
 /* Colour themes per service. --accent is the fill colour, --accent-text is
@@ -238,7 +239,7 @@ a {
   position: relative;
   padding-left: calc(var(--strip-overlap) + var(--strip-gap));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 10em minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--bubble-size) minmax(0, 1fr);
   gap: 1.5em;
   align-items: stretch;
 }
@@ -289,10 +290,11 @@ a {
 
 .citation {
   align-self: center;
-  width: 10em;
+  width: var(--bubble-size);
   aspect-ratio: 1;
   margin: 0;
-  padding: 1em;
+  /* the text box must fit inside the circle, not just the square around it */
+  padding: 1.5em;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -306,9 +308,9 @@ a {
 }
 .citation p {
   margin: 0;
-  font-size: 0.8em;
+  font-size: 0.75em;
   font-style: italic;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 .citation figcaption {
   margin-top: 0.4em;
@@ -427,7 +429,11 @@ a {
 
 /* A section with a logo grid uses one wide text box next to the quote. */
 .service-wide .service-inner {
-  grid-template-columns: minmax(0, 1fr) 10em;
+  grid-template-columns: minmax(0, 1fr) var(--bubble-size);
+}
+/* ...and without a quote the text box takes the full width. */
+.service-wide.service-no-quote .service-inner {
+  grid-template-columns: minmax(0, 1fr);
 }
 .service-wide .citation ~ .panel-copy {
   grid-column: 1 / -1;
