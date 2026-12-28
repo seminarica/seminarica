@@ -146,16 +146,13 @@ services:
       Seminare, Graduierungskurse, Workshops, Praxisbegleitung, Coaching und Projektberatung bei:
     
     secondary: |
-      
-    quote: Heimat ist nicht, wo du lebst, sondern wo du verstanden wirst.
-    quote_author: Christian Morgenstern
 
 person:
   heading: Holger Klemm
   # TODO: second paragraph is a placeholder (Werdegang, Qualifikationen, Schwerpunkte)
   text: |
+    - systemischer Supervisior, Coach und Wirtschaftsmediator
     - geprüfter Berufspädagoge (IHK)
-    - systemischer Coach (SG) und Wirtschaftsmediator
     - Verhaltens- und Kommunikationstrainer, Schwerpunkt Betrieb und Weiterbildung
     - staatlich anerkannter Diplom-Sozialarbeiter/Sozialpädagoge
 
